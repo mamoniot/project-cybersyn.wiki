@@ -25,7 +25,7 @@ Provider stations will be prevented from providing cargo to lower priority (rela
 ### Locked Slots per Cargo Wagon
 After an order has been generated, enough cargo will be subtracted from that order to ensure at least X number of slots in each cargo wagon can be left empty, where X is the "Locked slots per cargo wagon" signal being received by the station combinator. 
 It is necessary for multi-item provider stations to function if they aren't set up to be precise provider stations.
-## Cybernetic Combinator
+# Cybernetic Combinator
 ## Placement
 Every Cybernetic combinator needs to be placed within 1 tile of a Train Stop, this can also be done diagonally. 
 And you can see if a placement is valid if the yellow outline of the combinator overlaps the Train Stop. 
@@ -46,7 +46,7 @@ This way you can ensure that even if your Depots are named the same your trains 
 Personally I'd recommend to disable this setting as having your trains capable of flexibly going to the closest free depot saves you a lot of traffic and fuel, though it does mean you need to be a bit more careful about naming your Train Stops. 
 **Especially dangerous is a Train Stop with the same name as a Depot, while not being a Depot itself as any trains heading there will not have their schedule reset causing them to repeat their previous order.** If combined with Depot Bypass this can even lead to contaminating stations with the wrong items, but this should not discourage disabling this setting or enabling Depot Bypass as proper blueprints take care of the dangers and the benefits are immense.
 ##### Depot Bypass
-This setting, when enabled, allows Cybersyn to assign new jobs to trains that have completed an order, but have yet to return to a Depot. 
+This setting, which is by default enabled, allows Cybersyn to assign new jobs to trains that have completed an order, but have yet to return to a Depot. 
 
 This allows for far less trains to be needed, less traffic on the rail network and less fuel to be wasted, as this saves a lot of pointless trips to and from depots. This setting I **highly recommend** to enable on all Depots. There is basically no reason not to use it. As for refueling a train checks if it needs to refuel after each completed order and when it needs to do so it will head to a refueler or lacking such back to a depot for those that use the depots for refueling.
 ### Station
@@ -121,7 +121,7 @@ The very tick a train is dispatched for a new order to the station, that order i
 The primary use case for this is to prevent duplicate orders from being generated for stations that provide or request from the same pool of cargo. 
 To facilitate this **only one train can be dispatched per-tick per-network per-cargo** specifically to accommodate this. 
 ### Refuel
-#### Combinator Symbol: R #ToDo
+#### Combinator Symbol: R
 ##### Fuel Threshold 
 Whenever a train completes a delivery, if it is running low on fuel (configurable in mod settings), it will attempt to visit a refueler before returning to the depot. 
 To disable this check set the refuel threshold to -1. This is required for some mods, which provide trains that aren't fueled by traditional fuel.
@@ -131,12 +131,99 @@ So if you have 1-1-1 trains, 1-2 trains and 1-1 trains on the network and two re
 All trains will still be able to refuel at the first refueler, which can lead to the 1-1-1 trains running out of fuel. 
 Also the second refueler can be targeted by only the 1-1-1 and 1-1 trains as they won't have their cargo wagons filled by the inserters, but the 1-2 train won't come to this refueler to refuel.
 ### Wagon Control
-#### Combinator Symbol: W #ToDo
+#### Combinator Symbol: W
 #### Placement
 Wagon control is to be placed within 1 tile of the wagon it is supposed to connect to, meaning it needs to be placed next to the rail where a train wagon (cargo, fluid or locomotive) will stop when the train parks at the corresponding Train Stop.
-#### Settings #ToDo
+
 If this wagon is a cargo wagon, its slots will automatically be filtered so items can only enter it in sorted order
-A setting allows for the remaining slots to be locked.
+#### Settings
+A setting allows for the unfiltered slots to be locked.
 #### Output
 The output of this combinator gives the list of cargo expected to be loaded or unloaded to just this specific wagon, allowing you to create precise provider stations for more than 1 wagon trains.
+
+## Networks
+Cybersyn does not know the physical makeup of your rail network and thus needs to be told which stations are allowed to interact with each other. This is done through the use of networks.
+
+Since a recent update it can however now distinguish between stations on different surfaces allowing you to not worry about accidentally assigning stations from different surfaces to the same network.
+### Basic use
+The most basic way to use networks is to simply set them in the Cybernetic Combinator of your station. 
+The default network when placed is the virtual Signal A (virtual signals being signals that do not have a physical counterpart in the game world) and can be changed by clicking on it like you would in vanilla combinators. Simply select your desired virtual Signal and it will become the new network for that station. Do not select non virtual signals or one of the three control signals added by Cybersyn.
+### Using multiple Networks at once
+Of course it could be that you want a station to provide to multiple networks at once and having to build a second station just for that is bulky and unnecessary as you can assign multiple networks to one station. 
+Simply select the virtual Each signal as the network in the combinator and you can now control the networks this station is on by sending the virtual Signal to the combinator through circuits. 
+Important to know for that is that the signal value represents the Subnetwork a station is placed on. 
+If you do not wish to dive deep into subnetworks here is the two most useful values you should know:
+-1 represents a Network which is on all Subnetworks and is also the default for any station that isn't sent a network signal unless changed in the mod settings.
+1 represents the first subnetwork and while not special compared to the others it is useful as it is easier to get the value 1 on a signal than it is for any other value as you can directly force a signal to take on such a value using a decider combinator making it the subnetwork of choice you want to go for when working with circuits usually.
+Simply pick one of these two values to use and be consistent in what you use across your entire base and things will work out, without having to understand how Subnetworks work.
+### Subnetworks
+Subnetworks allow for even more different networks and more flexibility when working with complex setups where you want a lot of control over a system. To properly utilize them however you need to at the very least understand what a bitmask is, as that is what Subnetworks are in essence.
+**I highly recommend using the Cybersyn Combinator Mod as it has a UI that makes it much easier to create the desired Subnetwork mask without having to thoroughly understand bitmasks and without the need to constantly do the math whenever you need more complex Subnetwork masks.**
+But understanding bitmasks will certainly help understand the intricacies of Subnetwork masks more easily.
+#### Signed Int 32
+Signals in Factorio consist of a signed 32 bit integer value, meaning we got 32 bits to work with for encoding our Subnetworks. 
+#### Encoding our Subnetworks
+We do this by assigning each bit to a Subnetwork meaning that we can have a total of 32 Subnetwork for every main Network. 
+Whether a station is on any one Subnetwork we determine by whether the corresponding bit is a 1 (on the subnetwork) or 0 (not on the subnetwork). 
+#### Matching with other stations
+To see whether two stations share a Subnetwork and thus whether a delivery can be scheduled from one to the other we simply apply the bitwise AND operation on the two Subnetwork masks.
+For example lets say we have a station with subnetwork mask 1 (Station A) and one with subnetwork mask 5 (Station B) and another with subnetwork mask 4 (Station C).
+Discarding the large numbers of 0s in front the subnetwork masks would look something like this in bit:
+Station A: 0001
+Station B: 0101
+Station C: 0100
+The bitwise AND operation simply creates a new number that only has 1s in places where both input numbers also have a 1 and we know two stations share a network if the resulting number is anything other than 0.
+Example operations:
+Station A: 0001 &  Station A: 0001 &  Station B: 0101 &
+Station B: 0101      Station C: 0100      Station C: 0100
+Mask:       0001      Mask:       0000      Mask:       0100
+
+As you can see Station A & B share a network as do Station B & C, but Station A & C do not so while A can schedule a delivery to or from B it cannot do so with C and the same goes in reverse, C can schedule a delivery to or from B, but cannot do so with A. This is because A is on Subnetwork 1, while C is on Subnetwork 4, B however is on both Subnetwork 1 & 4 hence being accessible to both A and C. 
 ## Mod Settings
+
+To reach the settings go Settings > Mod settings and then scroll down to P for Project Cybersyn in the desired tab.
+
+### Startup
+- Preview the Indev Cybersyn Manager
+	Is disabled by default, but feel free to enable it as it can be very useful and most issues it cause aren't something big you should be worried about with crashes occurring very rarely, despite what the info box says. 
+	Will cause your game to restart upon changing as it is a Startup setting.
+### Map
+- Enable central planning
+	Turns Cybersyn itself on or off.
+	Very useful for debugging certain aspects like rogue trains.
+- Central planning updates per second
+	Self explanatory, controls how often Cybersyn updates per second, capping at 1 (every 60 ticks) and 60 (every tick) respectively. Default is 30 (every two ticks)
+- Central planning update rate 
+	Controls how many stations are checked per update, as well as how many trains will be dispatched at maximum per loop (through all stations on your network)
+	Default is 2 so two stations per update and 2 trains per loop.
+	If your trains are slow to respond you may want to consider increasing this value to double or even quadruple what it is by default. I have yet to encounter performance complaints after doing so, so it's impact should be marginal on most decent PCs.
+- Default request threshold
+	Sets the request threshold for stations where it isn't set by signal. 
+	Default is 2000
+- Default priority
+	Sets the priority for stations where it isn't set by signal.
+	Default is 0
+- Default locked slots per cargo wagon
+	Sets the locked slots per cargo wagon for stations where it isn't set by signal.
+	Default 0
+- Default network mask
+	Sets the network mask for stations where it isn't set by signal.
+	Default is -1 
+- Fuel threshold 
+	Determines how full a trains fuel must be to skip refueling. 
+	Set to 1 for them to always refuel and to -1 to skip refueling always
+	Default is 0.5
+- Station warmup time (sec)
+	How many seconds the cybernetic combinator will wait after construction, before it connects to the Cybersyn network
+	Default 20
+- Stuck train timeout (sec)
+	How many seconds after a train is dispatched Cybersyn waits until throwing a Train is stuck alert. If it is thrown without reason you may want to increase this value.
+	Default is 600
+- Allow cargo in depots
+	When enabled Cybersyn won't hold Trains with cargo remaining in requesters and depots and won't throw alerts when trains reach depots with cargo.
+	Default is disabled
+	Do not use unless you know what you are doing and even then not really recommended.
+### Per player
+- Max entities displayed on GUI pages
+	This setting lets you cap the number of matching entities (e.g. stations, trains) to limit the amount of update time consumed when the list is refreshed. 
+	-1 is the default and returns all results. 
