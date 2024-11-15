@@ -122,8 +122,6 @@ The primary use case for this is to prevent duplicate orders from being generate
 To facilitate this **only one train can be dispatched per-tick per-network per-cargo** specifically to accommodate this. 
 ### Refuel
 #### Combinator Symbol: R
-=======
-#### Combinator Symbol: R
 ##### Fuel Threshold 
 Whenever a train completes a delivery, if it is running low on fuel (configurable in mod settings), it will attempt to visit a refueler before returning to the depot. 
 To disable this check set the refuel threshold to -1. This is required for some mods, which provide trains that aren't fueled by traditional fuel.
