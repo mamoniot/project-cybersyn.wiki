@@ -1,8 +1,2 @@
-# Welcome to the project-cybersyn wiki!
-## [Mod Portal](https://mods.factorio.com/mod/cybersyn)
-
-## FAQ
-
-## [[Mod Details]]
-
-## [[Examples]]
+Welcome to the project-cybersyn wiki!
+test change for pr
