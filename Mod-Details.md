@@ -51,7 +51,7 @@ This setting, which is by default enabled, allows Cybersyn to assign new jobs to
 
 This allows for far less trains to be needed, less traffic on the rail network and less fuel to be wasted, as this saves a lot of pointless trips to and from depots. This setting I **highly recommend** to enable on all Depots. There is basically no reason not to use it. As for refueling a train checks if it needs to refuel after each completed order and when it needs to do so it will head to a refueler or lacking such back to a depot for those that use the depots for refueling.
 ### Station
-![Station Mode](Station_Mode.png)
+![Station Mode](Wiki/Pictures/Station_Mode.png)
 #### Combinator Symbol: S
 The Color of the Symbol indicates the state of the Station. 
 - Blue = Standby (waiting for the conditions to schedule a delivery to be fulfilled)
@@ -104,7 +104,7 @@ It is necessary for multi-item provider stations to function if they aren't set 
 #### Output
 The Station Combinators output is the order of the train currently parked at the station, with positive signals being items the train has delivered and negative signals being items the train wants to pick up. This can be used to create precise providers, multi item providers and more.
 ### Station Control
-![Station Control Mode](Station_Control_Mode.png)
+![Station Control Mode](Wiki/Pictures/Station_Control_Mode.png)
 The Station Control mode allows for finer control over your stations by providing a second set of inputs and outputs.
 #### Combinator Symbol: C
 #### Input
@@ -124,7 +124,7 @@ The very tick a train is dispatched for a new order to the station, that order i
 The primary use case for this is to prevent duplicate orders from being generated for stations that provide or request from the same pool of cargo. 
 To facilitate this **only one train can be dispatched per-tick per-network per-cargo** specifically to accommodate this. 
 ### Refuel
-![Refueler Mode](Refueler_Mode.png)
+![Refueler Mode](Wiki/Pictures/Refueler_Mode.png)
 #### Combinator Symbol: R
 ##### Fuel Threshold 
 Whenever a train completes a delivery, if it is running low on fuel (configurable in mod settings), it will attempt to visit a refueler before returning to the depot. 
@@ -135,7 +135,7 @@ So if you have 1-1-1 trains, 1-2 trains and 1-1 trains on the network and two re
 All trains will still be able to refuel at the first refueler, which can lead to the 1-1-1 trains running out of fuel. 
 Also the second refueler can be targeted by only the 1-1-1 and 1-1 trains as they won't have their cargo wagons filled by the inserters, but the 1-2 train won't come to this refueler to refuel.
 ### Wagon Control
-![Wagon Control Mode](Wagon_Control_Mode.png)
+![Wagon Control Mode](Wiki/Pictures/Wagon_Control_Mode.png)
 #### Combinator Symbol: W
 #### Placement
 Wagon control is to be placed within 1 tile of the wagon it is supposed to connect to, meaning it needs to be placed next to the rail where a train wagon (cargo, fluid or locomotive) will stop when the train parks at the corresponding Train Stop.
