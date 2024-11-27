@@ -105,6 +105,7 @@ It is necessary for multi-item provider stations to function if they aren't set 
 The Station Combinators output is the order of the train currently parked at the station, with positive signals being items the train has delivered and negative signals being items the train wants to pick up. This can be used to create precise providers, multi item providers and more.
 ### Station Control
 ![Station Control Mode](Wiki/Pictures/Station_Control_Mode.png)
+
 The Station Control mode allows for finer control over your stations by providing a second set of inputs and outputs.
 #### Combinator Symbol: C
 #### Input
