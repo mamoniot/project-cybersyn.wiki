@@ -33,7 +33,7 @@ And you can see if a placement is valid if the yellow outline of the combinator 
 Wagon control is the exception of this rule as it is to be placed within 1 tile of it's corresponding wagon, meaning it needs to be placed next to the rail where a train wagon (cargo, fluid or locomotive) will stop when the train parks at the corresponding Train Stop.
 ## Combinator Modes
 ### Depot
-![Depot Mode](Depot_Mode.png)
+![Depot Mode](Pictures/Depot_Mode.png)
 #### Combinator Symbol: D
 #### Train Registration
 A train is registered by setting its destination in it's schedule as the Depot. 
