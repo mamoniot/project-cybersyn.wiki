@@ -1,7 +1,7 @@
 # Mod Details
 ## Train Stop
 #### Train Stop Priority 
-> [!Warning] 
+> [!Caution]
 > This cannot be used under any circumstances as Cybersyn relies on coordinate stops and Factorios pathing preferring closer train stops to reliably determine the target train stop regardless of train stop name and the new built in priority system overrules the distance based pathing.
 #### Train Limits
 > [!INFO] 
@@ -87,7 +87,7 @@ The trains are registered for the Networks the Depot is on so a train registered
 
 Cybersyn automatically detects the makeup of the train and its cargo capacity (fluid and item) for the purposes of the Allowlist.
 
-> [!Caution]
+> [!Warning]
 > It is generally not recommended to have different settings or networks on depots of the same name.
 ##### Train groups
 You can use Factorio train groups with Cybersyn. The only restriction is that they need to use depots that share the same name. That means:
@@ -106,13 +106,13 @@ You can use Factorio train groups with Cybersyn. The only restriction is that th
 
 This way you can ensure that even if your Depots are named the same your trains will stick to the same Depot allowing you to set Depot Stations with the same name to different networks without causing issues from trains slowly wandering from one network to another. 
 
-> [!Caution] 
+> [!Warning] 
  It ignores Train Limit so if you register more than one train on the Depot it can cause traffic jams when they want to return at the same time so that is something to be aware of. 
  
 > [!Tip] Personal Recommendation
  Disable this setting, as having your trains capable of flexibly going to the closest free depot saves you a lot of traffic and fuel, though it does mean you need to be a bit more careful about naming your Train Stops. 
 
-> [!Warning] Warning for when this setting is disabled
+> [!Caution] Warning for when this setting is disabled
 Especially dangerous is a Train Stop with the same name as a Depot, while not being a Depot itself as any trains heading there will not have their schedule reset causing them to repeat their previous order. If combined with Depot Bypass this can even lead to contaminating stations with the wrong items, but this should not discourage disabling this setting or enabling Depot Bypass as proper blueprints take care of the dangers and the benefits are immense.
 ##### Depot Bypass
 > [!info] 
@@ -137,7 +137,7 @@ The Color of the Symbol indicates the state of the Station.
 This slider lets you set a station to Provide only, Provide and Request or Request only. 
 
 The purpose of this is that you don't need to worry about sanitizing your inputs when you know the station is only supposed to do one of these things. 
-> [!Caution]
+> [!Warning]
 If it is set to Provide and Request (default) when a train delivers a request and has loaded more than actually needed it could result in the cargo stored in the buffer being more than the request signal meaning after adding together the resulting signal is positive, which would result in the station actually providing the items to the network. 
 
 It can easily be circumvented with circuits but by setting the station to only do one thing you just don't need to worry about it at all.
@@ -228,7 +228,7 @@ The Station Control mode allows for finer control over your stations by providin
 > [!Info]
 Outputs the \[T] signal with the value being the number of trains scheduled to this station at the moment. 
 ##### Manual Inventory Control
-> [!CAUTION] Advanced Feature, only use if you know what you are doing.
+> [!Warning] Advanced Feature, only use if you know what you are doing.
 > Useful when Managing multiple stations with shared inventories. When disabled Cybersyn automatically adjusts station inventory internally to account for incoming trains. When enabled this needs to be done manually by adding the output of the station control combinator to the input of the station combinator.
 #### Input
 ##### Request Threshold
@@ -255,7 +255,7 @@ To facilitate this **only one train can be dispatched per-tick per-network per-c
 ### Refuel
 ![Refueler Mode](Wiki/Pictures/Refueler_Mode.png)
 
-> [!Warning]
+> [!Caution]
 There is a bug that we can't track down that seems to break refueling at random for some people. 
 Refueling through interrupts and train groups is now supported and you may want to consider using that instead.
 #### Combinator Symbol: R
