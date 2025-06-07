@@ -1,18 +1,17 @@
-# Mod Details
-## Train Stop
-#### Train Stop Priority 
+# Train Stop
+### Train Stop Priority 
 > [!Caution]
 > This cannot be used under any circumstances as Cybersyn relies on coordinate stops and Factorios pathing preferring closer train stops to reliably determine the target train stop regardless of train stop name and the new built in priority system overrules the distance based pathing.
-#### Train Limits
+### Train Limits
 Cybersyn reads the vanilla train limit and adheres to it allowing you to use it as you would normally in Factorio with basically no difference.
 
 > [!IMPORTANT] 
 > Due to how Cybersyn controls where trains go the station does not know a Cybersyn train is coming until it already arrived meaning you can't cleanly use a station for both Cybersyn and vanilla trains and expect them to adhere properly to the train limit.
-#### Trains headed for this Stop
+### Trains headed for this Stop
 > [!TIP] 
 > The Train Stop UI won't show Trains Cybersyn scheduled to go to the Train Stop, as Cybersyn uses Coordinate Stops to ensure the train heads to the correct stop, meaning that technically the Train isn't actually heading to the Train Stop as far as Factorio is concerned, until it has already physically arrived.
-## Control Signals
-### Request Threshold
+# Control Signals
+## Request Threshold
 ![Request Threshold Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/request-threshold.png)
 
 
@@ -32,11 +31,11 @@ Thus the request threshold can be specified based on total stack count rather th
  
  Also for all the former LTN users who are used to have request threshold act independently from train capacity, no it won't be changed, as there is no reason to do so as not adhering to train capacity mostly has downsides, specifically that traffic will spike cause multiple trains are sent at once when you could have spread them out across a longer time frame by limiting your request threshold to the trains capacity, so no need to suggest it we already had plenty of those. 
  (Probably a bit to aggressive the way I worded this, I'm taking suggestions on how to best reword this)
-### Fluid Request Threshold
+## Fluid Request Threshold
 ![Fluid Request Threshold Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/request-fluid-threshold.png)
 
 This signal allows setting a default request threshold for all fluids separate from the default threshold for items. If it is not set the request threshold for fluids will be the normal request threshold.
-### Priority
+## Priority
 ![Priority Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/priority.png)
 
 Orders will be generated first for stations, depots and refuelers which are receiving a higher priority signal than the others. 
@@ -47,14 +46,14 @@ If multiple depots or refuelers have the same priority, the closest one will be 
 If multiple stations have the same priority, the **least recently used requester station will be prioritized**, and the **provider station closest to the requester station** will be prioritized. So in times of cargo shortage (front-pressure), **round robin distribution** will be used, and in times of cargo surplus (back-pressure), **minimum travel distance distribution** will be used. 
 
 Provider stations will be prevented from providing cargo to lower priority (relative to other requesters) requester stations until the higher priority requester stations are satisfied.
-### Locked Slots per Cargo Wagon
+## Locked Slots per Cargo Wagon
 ![Locked Slots Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/locked-slots.png)
 
 After an order has been generated, enough cargo will be subtracted from that order to ensure at least X number of slots in each cargo wagon can be left empty, where X is the "Locked slots per cargo wagon" signal being received by the station combinator. 
 
 > [!TIP]
 > Locked slots are necessary for multi-item provider stations to function if they aren't set up to be precise provider stations.
-### Reserved Fluid Capacity
+## Reserved Fluid Capacity
 ![Reserved Fluid Capacity Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/reserved-fluid-capacity.png)
 
 This acts as basically locked slots for fluids and is used only in sushi pipe setups, where more than one fluid is transported through the same pipe and pump. It reserves some capacity in the tank wagons, meaning like locked slots it reduces the request amount to ensure this much free space assuming a perfect load if the initial request was to large.
@@ -307,15 +306,15 @@ Station B: 0101      Station C: 0100      Station C: 0100
 Mask:       0001      Mask:       0000      Mask:       0100
 
 As you can see Station A & B share a network as do Station B & C, but Station A & C do not so while A can schedule a delivery to or from B it cannot do so with C and the same goes in reverse, C can schedule a delivery to or from B, but cannot do so with A. This is because A is on Subnetwork 1, while C is on Subnetwork 4, B however is on both Subnetwork 1 & 4 hence being accessible to both A and C. 
-## Mod Settings
+# Mod Settings
 
 To reach the settings go Settings > Mod settings and then scroll down to P for Project Cybersyn in the desired tab.
 
-### Startup
+## Startup
 - Preview the Indev Cybersyn Manager
 	Is disabled by default, but feel free to enable it as it can be very useful and most issues it cause aren't something big you should be worried about with crashes occurring very rarely, despite what the info box says. 
 	Will cause your game to restart upon changing as it is a Startup setting.
-### Map
+## Map
 - Enable central planning
 	Turns Cybersyn itself on or off.
 	Very useful for debugging certain aspects like rogue trains.
@@ -324,7 +323,8 @@ To reach the settings go Settings > Mod settings and then scroll down to P for P
 - Central planning update rate 
 	Controls how many stations are checked per update, as well as how many trains will be dispatched at maximum per loop (through all stations on your network)
 	Default is 2 so two stations per update and 2 trains per loop.
-	If your trains are slow to respond you may want to consider increasing this value to double or even quadruple what it is by default. I have yet to encounter performance complaints after doing so, so it's impact should be marginal on most decent PCs.
+> [!Tip]
+> If your trains are slow to respond you may want to consider increasing this value to double or even quadruple what it is by default. I have yet to encounter performance complaints after doing so, so it's impact should be marginal on most decent PCs.
 - Default request threshold
 	Sets the request threshold for stations where it isn't set by signal. 
 	Default is 2000
@@ -351,7 +351,7 @@ To reach the settings go Settings > Mod settings and then scroll down to P for P
 	When enabled Cybersyn won't hold Trains with cargo remaining in requesters and depots and won't throw alerts when trains reach depots with cargo.
 	Default is disabled
 	Do not use unless you know what you are doing and even then not really recommended.
-### Per player
+## Per player
 - Max entities displayed on GUI pages
 	This setting lets you cap the number of matching entities (e.g. stations, trains) to limit the amount of update time consumed when the list is refreshed. 
 	-1 is the default and returns all results. 
