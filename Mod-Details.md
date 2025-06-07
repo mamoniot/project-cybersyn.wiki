@@ -38,7 +38,21 @@ Wagon control is the exception of this rule as it is to be placed within 1 tile 
 #### Train Registration
 A train is registered by setting its destination in it's schedule as the Depot. 
 
-Upon arriving at the Depot Station it will be registered in Cybersyns Network, upon which the schedule is wiped except for the Depot Stop and the Depot Stop is given a 1 second inactivity condition. The trains are registered for the Networks the Depot is on so a train registered at a Depot on network A won't get deliveries for Stations only on Network B. Important to note is, that **Network Registration only occurs upon arrival** at the Depot Station so a train needs to reregister before it acknowledges any changes in Network on the Depot. Cybersyn automatically detects the makeup of the train and its cargo capacity (fluid and item) for the purposes of the Allowlist.
+Upon arriving at the Depot Station it will be registered in Cybersyns Network, upon which the schedule is wiped except for the Depot Stop and the Depot Stop is given a 1 second inactivity condition. 
+The trains are registered for the Networks the Depot is on so a train registered at a Depot on network A won't get deliveries for Stations only on Network B. 
+Important to note is, that **Network Registration only occurs upon arrival** at the Depot Station so a train needs to reregister before it acknowledges any changes in Network on the Depot. 
+Cybersyn automatically detects the makeup of the train and its cargo capacity (fluid and item) for the purposes of the Allowlist.
+It is generally **not recommended to have different settings or networks on depots of the same name.**
+##### Train groups
+You can use Factorio train groups with Cybersyn. The only restriction is that they need to use depots that share the same name. That means:
+* There must be exactly one permanent, dark grey group schedule entry: the depot name.  
+  Cybersyn will enforce this when a grouped train arrives at a depot.  
+  You must not edit the permanent group schedule. 
+  Doing so would affect all trains in the group, even ones on deliveries.
+* You can add as many interrupts to the group as you like. Cybersyn does not touch the group's interrupts.
+* If you want trains to go to different depots you need separate groups.  
+  Train groups can share the same depot, though. Cybersyn does not touch group assignements.
+* Train groups don't interact with Cybersyn networks in any way. It's the depot controller that does. As such it is **even more important** to not have different settings or networks on depots of the same name, as train groups would exacerbate the issues that come from doing so.
 #### Settings
 ##### Require Same Depot
 This setting is enabled by default. It forces a train to return to this exact Depot Station using a Coordinate Stop, like it does for all other Stations trains are sent to by Cybersyn. 
