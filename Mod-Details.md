@@ -104,9 +104,8 @@ This way you can ensure that even if your Depots are named the same your trains 
 Personal Recommendation:
  Disable this setting, as having your trains capable of flexibly going to the closest free depot saves you a lot of traffic and fuel, though it does mean you need to be a bit more careful about naming your Train Stops. 
 
-> [!Caution] 
-Warning for when this setting is disabled
-Especially dangerous is a Train Stop with the same name as a Depot, while not being a Depot itself as any trains heading there will not have their schedule reset causing them to repeat their previous order. If combined with Depot Bypass this can even lead to contaminating stations with the wrong items, but this should not discourage disabling this setting or enabling Depot Bypass as proper blueprints take care of the dangers and the benefits are immense.
+> [!Warning] 
+When this setting is disabled and a Train Stop with the same name as the Depot exists, while not being a Depot itself, can result in trains potentially heading to the wrong Station when they are returning to their Depot.
 ##### Depot Bypass
 This setting, which by default is enabled, allows Cybersyn to assign new jobs to trains that have completed an order, but have yet to return to a Depot. 
 
