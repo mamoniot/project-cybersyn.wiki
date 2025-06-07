@@ -4,8 +4,7 @@
 > [!Caution]
 > This cannot be used under any circumstances as Cybersyn relies on coordinate stops and Factorios pathing preferring closer train stops to reliably determine the target train stop regardless of train stop name and the new built in priority system overrules the distance based pathing.
 #### Train Limits
-> [!NOTE] 
-> Cybersyn reads the vanilla train limit and adheres to it allowing you to use it as you would normally in Factorio with basically no difference.
+Cybersyn reads the vanilla train limit and adheres to it allowing you to use it as you would normally in Factorio with basically no difference.
 
 > [!IMPORTANT] 
 > Due to how Cybersyn controls where trains go the station does not know a Cybersyn train is coming until it already arrived meaning you can't cleanly use a station for both Cybersyn and vanilla trains and expect them to adhere properly to the train limit.
@@ -16,11 +15,11 @@
 ### Request Threshold
 ![Request Threshold Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/request-threshold.png)
 
-> [!NOTE] 
-> The request threshold signal sets the request threshold "per-station" whereas the station control combinator can set or override the threshold per-cargo as well.
->
-> On station combinators there is a setting called "Stack thresholds". When enabled, any request threshold for this station will be multiplied by the stack size of any item it is being compared to. This applies to station control thresholds as well. 
-> Thus the request threshold can be specified based on total stack count rather than total item count. Fluids are unaffected by the "Stack thresholds" setting, effectively having a stack size of 1, thus they are always specified by total fluid count.
+
+The request threshold signal sets the request threshold "per-station" whereas the station control combinator can set or override the threshold per-cargo as well.
+
+On station combinators there is a setting called "Stack thresholds". When enabled, any request threshold for this station will be multiplied by the stack size of any item it is being compared to. This applies to station control thresholds as well. 
+Thus the request threshold can be specified based on total stack count rather than total item count. Fluids are unaffected by the "Stack thresholds" setting, effectively having a stack size of 1, thus they are always specified by total fluid count.
 
 > [!IMPORTANT] 
 > A request order for a station will only be generated if the station is requesting an amount of cargo equal to or exceeding the request threshold. 
@@ -36,14 +35,12 @@
 ### Fluid Request Threshold
 ![Fluid Request Threshold Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/request-fluid-threshold.png)
 
-> [!NOTE] 
-> This signal allows setting a default request threshold for all fluids separate from the default threshold for items. If it is not set the request threshold for fluids will be the normal request threshold.
+This signal allows setting a default request threshold for all fluids separate from the default threshold for items. If it is not set the request threshold for fluids will be the normal request threshold.
 ### Priority
 ![Priority Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/priority.png)
 
-> [!NOTE]
-> Orders will be generated first for stations, depots and refuelers which are receiving a higher priority signal than the others. 
-> Priority signals can have any values positive or negative, but if unspecified usually default to 0 unless changed in the mod settings.
+Orders will be generated first for stations, depots and refuelers which are receiving a higher priority signal than the others. 
+Priority signals can have any values positive or negative, but if unspecified usually default to 0 unless changed in the mod settings.
 
 If multiple depots or refuelers have the same priority, the closest one will be prioritized. Depots calculate distance based on the location of their train. 
 
@@ -53,16 +50,14 @@ Provider stations will be prevented from providing cargo to lower priority (rela
 ### Locked Slots per Cargo Wagon
 ![Locked Slots Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/locked-slots.png)
 
-> [!NOTE]
-> After an order has been generated, enough cargo will be subtracted from that order to ensure at least X number of slots in each cargo wagon can be left empty, where X is the "Locked slots per cargo wagon" signal being received by the station combinator. 
+After an order has been generated, enough cargo will be subtracted from that order to ensure at least X number of slots in each cargo wagon can be left empty, where X is the "Locked slots per cargo wagon" signal being received by the station combinator. 
 
 > [!TIP]
 > Locked slots are necessary for multi-item provider stations to function if they aren't set up to be precise provider stations.
 ### Reserved Fluid Capacity
 ![Reserved Fluid Capacity Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/reserved-fluid-capacity.png)
 
-> [!NOTE]
-> This acts as basically locked slots for fluids and is used only in sushi pipe setups, where more than one fluid is transported through the same pipe and pump. It reserves some capacity in the tank wagons, meaning like locked slots it reduces the request amount to ensure this much free space assuming a perfect load if the initial request was to large.
+This acts as basically locked slots for fluids and is used only in sushi pipe setups, where more than one fluid is transported through the same pipe and pump. It reserves some capacity in the tank wagons, meaning like locked slots it reduces the request amount to ensure this much free space assuming a perfect load if the initial request was to large.
 # Cybernetic Combinator
 ## Placement
 > [!Important]
@@ -75,8 +70,7 @@ Wagon control is the exception of this rule as it is to be placed within 1 tile 
 ![Depot Mode](Wiki/Pictures/Depot_Mode.png)
 #### Combinator Symbol: D
 #### Train Registration
-> [!NOTE] 
-> A train is registered by setting its destination in it's schedule as the Depot. 
+A train is registered by setting its destination in it's schedule as the Depot. 
 
 Upon arriving at the Depot Station it will be registered in Cybersyns Network, upon which the schedule is wiped except for the Depot Stop and the Depot Stop is given a 1 second inactivity condition. 
 The trains are registered for the Networks the Depot is on so a train registered at a Depot on network A won't get deliveries for Stations only on Network B. 
@@ -100,8 +94,7 @@ You can use Factorio train groups with Cybersyn. The only restriction is that th
 * Train groups don't interact with Cybersyn networks in any way. It's the depot controller that does. As such it is **even more important** to not have different settings or networks on depots of the same name, as train groups would exacerbate the issues that come from doing so.
 #### Settings
 ##### Require Same Depot
-> [!NOTE] 
- This setting is enabled by default. It forces a train to return to this exact Depot Station using a Coordinate Stop, like it does for all other Stations trains are sent to by Cybersyn. 
+This setting is enabled by default. It forces a train to return to this exact Depot Station using a Coordinate Stop, like it does for all other Stations trains are sent to by Cybersyn. 
 
 This way you can ensure that even if your Depots are named the same your trains will stick to the same Depot allowing you to set Depot Stations with the same name to different networks without causing issues from trains slowly wandering from one network to another. 
 
@@ -116,7 +109,6 @@ Personal Recommendation:
 Warning for when this setting is disabled
 Especially dangerous is a Train Stop with the same name as a Depot, while not being a Depot itself as any trains heading there will not have their schedule reset causing them to repeat their previous order. If combined with Depot Bypass this can even lead to contaminating stations with the wrong items, but this should not discourage disabling this setting or enabling Depot Bypass as proper blueprints take care of the dangers and the benefits are immense.
 ##### Depot Bypass
-> [!NOTE] 
 This setting, which by default is enabled, allows Cybersyn to assign new jobs to trains that have completed an order, but have yet to return to a Depot. 
 
 This allows for far less trains to be needed, less traffic on the rail network and less fuel to be wasted, as this saves a lot of pointless trips to and from depots. 
@@ -128,11 +120,10 @@ As for refueling, a train checks if it needs to refuel after each completed orde
 ### Station
 ![Station Mode](Wiki/Pictures/Station_Mode.png)
 #### Combinator Symbol: S
-> [!NOTE]
 The Color of the Symbol indicates the state of the Station. 
-> - Blue S = Standby (waiting for the conditions to schedule a delivery to be fulfilled)
-> - Green > = Delivery scheduled and on the way
-> - Red S = Failed to Schedule a delivery (Not enough items, No trains that are big enough, etc.)
+- Blue S = Standby (waiting for the conditions to schedule a delivery to be fulfilled)
+- Green > = Delivery scheduled and on the way
+- Red S = Failed to Schedule a delivery (Not enough items, No trains that are big enough, etc.)
 #### Settings
 ##### Provide/Request Slider
 This slider lets you set a station to Provide only, Provide and Request or Request only. 
@@ -143,16 +134,14 @@ If it is set to Provide and Request (default) when a train delivers a request an
 
 It can easily be circumvented with circuits but by setting the station to only do one thing you just don't need to worry about it at all.
 ##### Auto Allowlist
-> [!NOTE]
 Cybersyn automatically detects inserters, loaders, pumps and the like placed next to the rail near it's stations, letting it determine what kind of trains are allowed to pick up or deliver to it. 
-> 
+
 The Allowlist only allows trains to come to a station if all of it's wagons can be loaded/unloaded. 
 This means, that a train needs to match the Allowlist of both the provider and the requester to be scheduled for delivery.
 
 For example this would prevent a 1-2 train from going to a 1-2 provider picking up items to bring to a 1-1 requester and then getting stuck there because the requester couldn't unload the second wagon.
 What it doesn't prevent is for example a 1-1 train from going to a 1-4 provider to pick up items and then going to a 1-2 requester to deliver them. So you will need to be aware of this and be capable of balancing these things if you wish to use multiple different train lengths on a single network.
 ##### Stack Threshold
-> [!NOTE]
 When enabled, any request threshold for this station will be multiplied by the stack size of any item it is being compared to. 
 This applies to station control thresholds as well. 
 
@@ -162,19 +151,16 @@ Fluids are unaffected by the "Stack thresholds" setting, effectively having a st
 > [!Important]
 This setting affects only the request threshold, requests will still need to be specified in terms of items.
 ##### Inactivity Condition
-> [!NOTE]
 This setting adds a 1 second inactivity condition to the stop in the trains schedule.
 
 This is so you can ensure the train doesn't just leave once it's other wait condition is fulfilled. This is especially useful for creating multi item providers and precise providers, as for those you do not want the train to leave once it got the order it asked for.
 ##### Circuit Condition
-> [!NOTE]
 This setting adds a circuit condition \[Checkmark] > 0 that needs to be fulfilled for the train to leave.
 For this to work the signal must be sent to the train stop and the train stop needs to have the "send signals to the train" setting enabled.
 
 This is useful for advanced tasks where the inactivity condition is not sufficient to determine when the train has been fully serviced. Such as removing any cargo that spoiled in the meantime or similar things.
 
 ##### No Loading Manifest
-> [!NOTE] 
 Removes the cargo requirement from the wait conditions. 
 
 This is useful for when requested goods might no longer be available because they spoiled or similar situations. 
@@ -184,15 +170,13 @@ This is useful for when requested goods might no longer be available because the
 #### Input
 Here you pass the requests, cargo buffer and control signals using circuits. 
 ##### Cargo Signal Polarity
-> [!NOTE]
 Positive Item Signals represent cargo currently in your buffer. Negative signals represent requests/what you want to be in your buffer.
 Thus when adding these together the difference is what you can provide to the network or request from it. 
 For a Provider Station you do not have any requests hence all cargo signals being positive, coming from your buffer. 
 For a Requester Station you have a negative cargo signal that tells the station what you want and when enough is delivered the total goes towards 0 as it is added together with the content of the buffer. 
 ##### Control Signal Behavior
 ##### Request Threshold 
-> [!NOTE]
->Unofficially also called the **Minimum Delivery Size**, it is the minimum value a request needs to reach before a delivery is scheduled and also the minimum capacity a train needs to have to be eligible for serving this delivery. 
+Unofficially also called the **Minimum Delivery Size**, it is the minimum value a request needs to reach before a delivery is scheduled and also the minimum capacity a train needs to have to be eligible for serving this delivery. 
 If no signal is provided, Cybersyn uses the default from the settings, which by default is 2000. 
 
 > [!Important]
@@ -202,22 +186,18 @@ A request order for a station will only be generated if the station is requestin
 By setting high thresholds, the traffic on your network can be greatly reduced, at the cost of needing to maintain larger cargo buffers at each station. 
 
 ##### Fluid Request Threshold
-> [!NOTE]
 Sets the request threshold for all fluids to its value, overwriting the request threshold signal, but itself being overridden by per-cargo thresholds.
 ##### Priority
-> [!NOTE]
 Orders will be generated first for stations with higher priority. 
 Priority signals can have any value, positive or negative, but if unspecified usually default to 0 unless changed in the mod settings.
 
 Provider stations will be prevented from providing cargo to lower priority (relative to other requesters) requester stations until the higher priority requester station is satisfied.
 ##### Locked Slots per cargo wagon
-> [!NOTE] 
 After an order has been generated, enough cargo will be subtracted from that order to ensure at least X number of slots in each cargo wagon can be left empty, where X is the "Locked slots per cargo wagon" signal being received by the station combinator. 
 
 > [!Tip]
 Locked slots are necessary for multi-item provider stations to function if they aren't set up to be precise provider stations.
 #### Output
-> [!NOTE] 
 The Station Combinators output is the order of the train currently parked at the station, with positive signals being items the train has delivered and negative signals being items the train wants to pick up. 
 ### Station Control
 ![Station Control Mode](Wiki/Pictures/Station_Control_Mode.png)
@@ -226,7 +206,6 @@ The Station Control mode allows for finer control over your stations by providin
 #### Combinator Symbol: C
 #### Settings
 ##### Enable Train Count
-> [!NOTE]
 Outputs the \[T] signal with the value being the number of trains scheduled to this station at the moment. 
 ##### Manual Inventory Control
 > [!Warning] 
@@ -234,7 +213,6 @@ Advanced Feature, only use if you know what you are doing.
 Useful when Managing multiple stations with shared inventories. When disabled Cybersyn automatically adjusts station inventory internally to account for incoming trains. When enabled this needs to be done manually by adding the output of the station control combinator to the input of the station combinator.
 #### Input
 ##### Request Threshold
-> [!NOTE]
 The request threshold signal has no use for the Station Control Combinator. 
 Instead you can overwrite the default Request Threshold sent to the Station Combinator by sending specific item signals with the value of these signals being the new request threshold per item. 
 These new thresholds are also affected by the Station Combinators stack threshold setting.
@@ -244,10 +222,8 @@ Pseudo Active Provider: By adding a request threshold for an item to a provider 
 > [!Tip]
 **This feature is mainly intended for flushing out old stations before decommissioning them**, like old mining outposts for example. I wouldn't recommend using it like you would an active provider chest in a bot network, as it simply doesn't work that way and there generally is a better solution to pushing out items from a station that needs to be emptied.
 ##### Priority
-> [!NOTE]
 You can send a second Priority signal to the Station control Combinator, which then overwrites the priority for the items which you have overwritten the request threshold for, allowing you to set two separate priorities for your station.
 #### Output
-> [!NOTE]
 The output of the Station Control Combinator gives the sum total of all cargo loading or unloading orders in progress and incoming for the station. 
 It can also output the number of Cybersyn scheduled trains headed for the station if the setting is enabled
 
@@ -262,11 +238,9 @@ There is a bug that we can't track down that seems to break refueling at random 
 Refueling through interrupts and train groups is now supported and you may want to consider using that instead.
 #### Combinator Symbol: R
 ##### Fuel Threshold 
-> [!NOTE] 
 Whenever a train completes a delivery, if it is running low on fuel (configurable in mod settings), it will attempt to visit a refueler before returning to the depot. 
 To disable this check set the refuel threshold to -1. This is required for some mods, which provide trains that aren't fueled by traditional fuel.
 ##### Allowlist
-> [!NOTE] 
 Refuelers can automatically build allow-lists. When this option is enabled, trains will be prevented from parking at this station if one of their cargo wagons would be filled with fuel, however this does not guarantee that all locomotives of the train can be fueled. 
 
 So if you have 1-1-1 trains, 1-2 trains and 1-1 trains on the network and two refuelers one set up to only refuel the front locomotive and one set up to refuel the front locomotive and the third place (second locomotive for the 1-1-1 train)
@@ -276,7 +250,6 @@ Also the second refueler can be targeted by only the 1-1-1 and 1-1 trains as the
 ![Wagon Control Mode](Wiki/Pictures/Wagon_Control_Mode.png)
 #### Combinator Symbol: W
 #### Placement
-> [!NOTE]
 Wagon control is to be placed within 1 tile of the wagon it is supposed to connect to, meaning it needs to be placed next to the rail where a train wagon (cargo, fluid or locomotive) will stop when the train parks at the corresponding Train Stop.
 
 If this wagon is a cargo wagon, its slots will automatically be filtered so items can only enter it in sorted order
@@ -285,7 +258,6 @@ A setting allows for the unfiltered slots to be locked.
 > [!Tip] 
 Personally, I have yet to see a good use for this setting that isn't better accomplished in other ways (usually circuits).
 #### Output
-> [!NOTE] 
 The output of this combinator gives the list of cargo expected to be loaded or unloaded to just this specific wagon, allowing you to create precise provider stations for more than 1 wagon trains.
 
 ## Networks
@@ -294,12 +266,10 @@ Cybersyn does not know the physical makeup of your rail network and thus needs t
 >
 Since a recent update it can however now distinguish between stations on different surfaces allowing you to not worry about accidentally assigning stations from different surfaces to the same network.
 ### Basic use
-> [!NOTE]
 The most basic way to use networks is to simply set them in the Cybernetic Combinator of your station. 
 The default network when placed is the virtual Signal \[A] (virtual signals being signals that do not have a physical counterpart in the game world) and can be changed by clicking on it like you would in vanilla combinators. Simply select your desired virtual Signal and it will become the new network for that station. Do not select non virtual signals or one of the three control signals added by Cybersyn.
 ### Using multiple Networks at once
 Of course it could be that you want a station to provide to multiple networks at once and having to build a second station just for that is bulky and unnecessary as you can assign multiple networks to one station. 
-> [!NOTE]
 Simply select the virtual Each signal as the network in the combinator and you can now control the networks this station is on by sending the virtual Signal to the combinator through circuits. 
 Important to know for that is that the signal value represents the Subnetwork a station is placed on. 
 
@@ -310,21 +280,17 @@ If you do not wish to dive deep into subnetworks here is the two most useful val
 Simply pick one of these two values to use and be consistent in what you use across your entire base and things will work out, without having to understand how Subnetworks work.
 ### Subnetworks
 Subnetworks allow for even more different networks and more flexibility when working with complex setups where you want a lot of control over a system. To properly utilize them however you need to at the very least understand what a bitmask is, as that is what Subnetworks are in essence.
-> [!NOTE]
 Subnetworks are encoded into the signal values of the Networks as bitmasks. 
 
 > [!Tip]
 I highly recommend using the Cybersyn Combinator Mod as it has a UI that makes it much easier to create the desired Subnetwork mask without having to thoroughly understand bitmasks and without the need to constantly do the math whenever you need more complex Subnetwork masks.
 But even so, understanding bitmasks will help understand the intricacies of Subnetwork masks more easily.
 #### Signed Int 32
-> [!NOTE] 
 Signals in Factorio consist of a signed 32 bit integer value, meaning we've got 32 bits to work with for encoding our Subnetworks. 
 #### Encoding our Subnetworks
-> [!NOTE]
 We do this by assigning each bit to a Subnetwork meaning that we can have a total of 32 Subnetwork for every main Network. 
 Whether a station is on any one Subnetwork we determine by whether the corresponding bit is a 1 (on the subnetwork) or 0 (not on the subnetwork). 
 #### Matching with other stations
-> [!NOTE] 
 To see whether two stations share a Subnetwork and thus whether a delivery can be scheduled from one to the other we simply apply the bitwise AND operation on the two Subnetwork masks.
 
 For example lets say we have a station with subnetwork mask 1 (Station A) and one with subnetwork mask 5 (Station B) and another with subnetwork mask 4 (Station C).
@@ -333,7 +299,6 @@ Station A: 0001
 Station B: 0101
 Station C: 0100
 
-> [!NOTE]
 The bitwise AND operation simply creates a new number that only has 1s in places where both input numbers also have a 1 and we know two stations share a network if the resulting number is anything other than 0.
 
 Example operations:
