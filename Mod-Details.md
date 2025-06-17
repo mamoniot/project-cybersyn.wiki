@@ -228,7 +228,7 @@ It can also output the number of Cybersyn scheduled trains headed for the statio
 The very tick a train is dispatched for a new order to the station, that order is added to the output of this combinator, and it is removed as soon as the train leaves the station. 
 The primary use case for this is to prevent duplicate orders from being generated for stations that provide or request from the same pool of cargo. 
 To facilitate this **only one train can be dispatched per-tick per-network per-cargo** specifically to accommodate this. 
-### Refuel
+### Refueler
 ![Refueler Mode](Wiki/Pictures/Refueler_Mode.png)
 
 > [!Caution]
@@ -311,6 +311,7 @@ Cybersyn is now compatible with the train interrupts that were introduced in 2.0
 These can be used for a variety of useful tasks that are dependent on circumstances not managed by Cybersyn. 
 For Example they can be used for refueling a train in place of the Refuel mode on the Cybernetic Combinator:
 ![Refuel Interrupt](Wiki/Pictures/Refuel_Interrupt_Example.png)
+
 Of course care needs to be taken when designing such interrupts as it is easy to mess with the schedule Cybersyn assigns and cause issues, However if done correctly using interrupts with Cybersyn allows for a new level of flexibility and possibility. 
 # Mod Settings
 
