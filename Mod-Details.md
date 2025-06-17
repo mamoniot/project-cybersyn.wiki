@@ -233,7 +233,7 @@ To facilitate this **only one train can be dispatched per-tick per-network per-c
 
 > [!Caution]
 There is a bug that we can't track down that seems to break refueling at random for some people. 
-Refueling through interrupts and train groups is now supported and you may want to consider using that instead.
+Refueling through [interrupts](#interrupts) and train groups is now supported and you may want to consider using that instead.
 #### Combinator Symbol: R
 ##### Fuel Threshold 
 Whenever a train completes a delivery, if it is running low on fuel (configurable in mod settings), it will attempt to visit a refueler before returning to the depot. 
@@ -305,6 +305,13 @@ Station B: 0101      Station C: 0100      Station C: 0100
 Mask:       0001      Mask:       0000      Mask:       0100
 
 As you can see Station A & B share a network as do Station B & C, but Station A & C do not so while A can schedule a delivery to or from B it cannot do so with C and the same goes in reverse, C can schedule a delivery to or from B, but cannot do so with A. This is because A is on Subnetwork 1, while C is on Subnetwork 4, B however is on both Subnetwork 1 & 4 hence being accessible to both A and C. 
+# Interrupts
+
+Cybersyn is now compatible with the train interrupts that were introduced in 2.0. 
+These can be used for a variety of useful tasks that are dependent on circumstances not managed by Cybersyn. 
+For Example they can be used for refueling a train in place of the Refuel mode on the Cybernetic Combinator:
+![Refuel Interrupt](Wiki/Pictures/Refuel_Interrupt_Example.png)
+Of course care needs to be taken when designing such interrupts as it is easy to mess with the schedule Cybersyn assigns and cause issues, However if done correctly using interrupts with Cybersyn allows for a new level of flexibility and possibility. 
 # Mod Settings
 
 To reach the settings go Settings > Mod settings and then scroll down to P for Project Cybersyn in the desired tab.
