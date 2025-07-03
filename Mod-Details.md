@@ -38,7 +38,7 @@ This signal allows setting a default request threshold for all fluids separate f
 ## Priority
 ![Priority Icon](https://github.com/mamoniot/project-cybersyn/blob/main/cybersyn/graphics/icons/priority.png)
 
-Orders will be generated first for stations, depots and refuelers which are receiving a higher priority signal than the others. 
+Orders will be generated first for stations, depots and refuelers which are receiving a higher (bigger number) priority signal than the others. 
 Priority signals can have any values positive or negative, but if unspecified usually default to 0 unless changed in the mod settings.
 
 If multiple depots or refuelers have the same priority, the closest one will be prioritized. Depots calculate distance based on the location of their train. 
