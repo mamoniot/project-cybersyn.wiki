@@ -292,17 +292,17 @@ Whether a station is on any one Subnetwork we determine by whether the correspon
 To see whether two stations share a Subnetwork and thus whether a delivery can be scheduled from one to the other we simply apply the bitwise AND operation on the two Subnetwork masks.
 
 For example lets say we have a station with subnetwork mask 1 (Station A) and one with subnetwork mask 5 (Station B) and another with subnetwork mask 4 (Station C).
-Discarding the large numbers of 0s in front, the subnetwork masks would look something like this in binary:
-Station A: 0001
-Station B: 0101
-Station C: 0100
+Discarding the large numbers of 0s in front, the subnetwork masks would look something like this in binary:  
+Station A: 0001  
+Station B: 0101  
+Station C: 0100  
 
 The bitwise AND operation simply creates a new number that only has 1s in places where both input numbers also have a 1 and we know two stations share a network if the resulting number is anything other than 0.
 
-Example operations:
-Station A: 0001 &  Station A: 0001 &  Station B: 0101 &
-Station B: 0101      Station C: 0100      Station C: 0100
-Mask:       0001      Mask:       0000      Mask:       0100
+Example operations:  
+Station A: 0001   &  Station A: 0001   &  Station B: 0101 &  
+Station B: 0101        Station C: 0100        Station C: 0100  
+Mask:       0001        Mask:       0000        Mask:       0100  
 
 As you can see Station A & B share a network as do Station B & C, but Station A & C do not so while A can schedule a delivery to or from B it cannot do so with C and the same goes in reverse, C can schedule a delivery to or from B, but cannot do so with A. This is because A is on Subnetwork 1, while C is on Subnetwork 4, B however is on both Subnetwork 1 & 4 hence being accessible to both A and C. 
 # Interrupts
