@@ -1,7 +1,7 @@
 # Train Stop
 ### Train Stop Priority 
 > [!Caution]
-> The vanilla priority setting inside the vanilla train stop should not be used - however in it's place you may specify a priority for the station with the appropriate Cybersyn signal as explained in the relevant sections. Cybersyn relies on coordinate stops and Factorio's pathing preferring closer train stops to reliably determine the target train stop regardless of train stop name and the new built in priority system overrules the distance based pathing.
+> The vanilla priority setting inside the vanilla train stop should not be used - however in it's place you may specify a priority for the station with the appropriate Cybersyn signal as explained in the relevant [section](#priority). Cybersyn relies on coordinate stops and Factorio's pathing preferring closer train stops to reliably determine the target train stop regardless of train stop name and the new built in priority system overrules the distance based pathing.
 ### Train Limits
 Cybersyn reads the vanilla train limit and adheres to it allowing you to use it as you would normally in Factorio with basically no difference.
 
